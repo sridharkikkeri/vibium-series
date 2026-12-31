@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Vibium Demo Shop - Dashboard</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header><h1>Vibium Demo Shop</h1><a href="/" id="logout">Logout</a></header>
+  <main>
+    <div class="card">
+      <h2 id="welcome">Welcome!</h2>
+      <label for="search">Search products</label>
+      <input id="search" placeholder="Type to filter products" />
+      <ul class="products" id="products"></ul>
+      <p class="hint" id="count"></p>
+    </div>
+  </main>
+  <script>
+    const user = localStorage.getItem("user");
+    if (!user) location.href = "/";
+    document.getElementById("welcome").textContent = `Welcome, ${user}!`;
+    const products = [
+      ["Mechanical Keyboard", 89], ["Wireless Mouse", 29], ["USB-C Hub", 45],
+      ["4K Monitor", 329], ["Noise-Cancelling Headphones", 199], ["Webcam HD", 59],
+    ];
+    const list = document.getElementById("products");
+    const count = document.getElementById("count");
+    function render(filter = "") {
+      const items = products.filter(([n]) => n.toLowerCase().includes(filter.toLowerCase()));
+      list.innerHTML = items.map(([n, p]) => `<li><span>${n}</span><span>$${p}</span></li>`).join("");
+      count.textContent = `${items.length} product(s) found`;
+    }
+    document.getElementById("search").addEventListener("input", (e) => render(e.target.value));
+    render();
+  </script>
+</body>
+</html>

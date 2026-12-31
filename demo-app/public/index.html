@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Vibium Demo Shop - Login</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header><h1>Vibium Demo Shop</h1><span class="hint">Demo app for the Vibium series</span></header>
+  <main>
+    <div class="card">
+      <h2>Sign in</h2>
+      <form id="login-form">
+        <label for="username">Username</label>
+        <input id="username" name="username" placeholder="Enter username" autocomplete="off" />
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="Enter password" />
+        <button id="login-btn" type="submit">Login</button>
+        <div class="error" id="error" role="alert"></div>
+      </form>
+      <p class="hint">Demo credentials: <b>demo</b> / <b>vibium123</b></p>
+    </div>
+  </main>
+  <script>
+    document.getElementById("login-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const u = document.getElementById("username").value.trim();
+      const p = document.getElementById("password").value;
+      if (u === "demo" && p === "vibium123") {
+        localStorage.setItem("user", u);
+        location.href = "/dashboard.html";
+      } else {
+        document.getElementById("error").textContent = "Invalid username or password";
+      }
+    });
+  </script>
+</body>
+</html>

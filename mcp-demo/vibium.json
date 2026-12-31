@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "vibium": { "command": "npx", "args": ["-y", "vibium", "mcp"] }
+  }
+}

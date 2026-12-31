@@ -1,0 +1,17 @@
+{
+  "name": "vibium-framework-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.ts",
+    "test:report": "node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=report.xml tests/*.test.ts",
+    "test:allure": "NO_COLOR=1 node --no-deprecation --test --import allure-node-test/setup --test-reporter=spec --test-reporter-destination=stdout --test-reporter=allure-node-test/reporter --test-reporter-destination=stdout tests/*.test.ts checks/checkout.test.ts",
+    "report:allure": "allure generate allure-results -o allure-report --clean --hide-labels host --hide-labels thread"
+  },
+  "dependencies": {
+    "allure": "^3.34.1",
+    "allure-js-commons": "^3.17.0",
+    "allure-node-test": "^3.17.0",
+    "vibium": "26.11.16"
+  }
+}

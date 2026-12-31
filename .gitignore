@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+*.png
+*.zip
+report.xml
+allure-results/
+allure-report/
+.allure/
