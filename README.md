@@ -1,6 +1,6 @@
 # Vibium Series
 
-The code from the 15 videos of **Vibium Tutorial: Browser Automation From Basics to AI Agents**.
+The code from the 15 videos of **[Vibium Tutorial: Browser Automation From Basics to AI Agents](https://www.youtube.com/playlist?list=PLTzyznDF-gB0)** on YouTube.
 
 Recorded with Vibium 26.11.16 on a Mac. Vibium is still changing, so some commands may be different in later versions.
 
